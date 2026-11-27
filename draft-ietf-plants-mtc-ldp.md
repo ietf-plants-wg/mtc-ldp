@@ -3,7 +3,7 @@ title: "Landmark Distribution Point Fetching for Merkle Tree Certificates"
 abbrev: "MTC Landmark Distribution"
 category: info
 
-docname: draft-gray-plants-mtc-ldp-latest
+docname: draft-ietf-plants-mtc-ldp-latest
 submissiontype: IETF
 number:
 date:
@@ -20,8 +20,8 @@ venue:
   type: "Working Group"
   mail: "plants@ietf.org"
   arch: "https://mailarchive.ietf.org/arch/browse/plants"
-  github: "johngray-dev/mtc-ldp"
-  latest: "https://johngray-dev.github.io/mtc-ldp/draft-gray-plants-mtc-ldp.html"
+  github: "ietf-plants-wg/mtc-ldp"
+  latest: "https://github.com/ietf-plants-wg/mtc-ldp/draft-ietf-plants-mtc-ldp.html"
 
 author:
  -
