@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-29T05:54:35.019435+00:00",
+  "timestamp": "2026-12-01T14:37:05.660490+00:00",
   "repo": "ietf-plants-wg/mtc-ldp",
   "labels": [
     {
@@ -67,9 +67,17 @@
       "labels": [],
       "body": "The landmarks are returned in:\n\nstruct {\n\t opaque landmarks<1..2^24-1>;\n\t opaque checkpoint<1..2^24-1>;\n\t LandmarkSubtreeProofSet proof_set;\n} LandmarkDistributionResponse;\n\nBy the LDP server.\n\nDo they need to be signed?",
       "createdAt": "2026-11-02T21:06:18Z",
-      "updatedAt": "2026-11-02T21:06:18Z",
+      "updatedAt": "2026-11-30T18:33:33Z",
       "closedAt": null,
-      "comments": []
+      "comments": [
+        {
+          "author": "VeriCommons",
+          "authorAssociation": "NONE",
+          "body": "I tried this with a local verifier built from the -00 text: a 40-entry test log, a checkpoint cosigned by two ML-DSA-44 keys, and step 5 of Section 6 switchable.\n\nSince the landmarks field is not covered by the checkpoint signatures, the LDP decides what step 5 sees. With a rewritten list, a certificate in a non-landmark subtree passed step 5, and so did one under a landmark that had already expired. Entries not in the log, a flipped cosignature bit and an altered consistency proof hash were rejected at steps 6 to 8 whether or not step 5 ran. With an honest list, step 5 only rejected subtrees the CA would not issue as landmark-relative, or certificates under an expired landmark. The latter have expired themselves, because a landmark's expiration is at least the notAfter of its entries ([MTC Section 6.4.1](https://www.ietf.org/archive/id/draft-ietf-plants-merkle-tree-certs-08.html#section-6.4.1)).\n\nSo signing the list would not seem to add security, and step 5 mainly gives a bad list a way to cause rejections. Would it make sense to drop step 5 and the landmarks field, or to keep the list only as optional information, for example for caching?\n\nSeparately, the MTC editor's copy now points to C2SP mtc-tlog for the landmark list format instead of defining it in Section 6.4.3, so that reference will need updating.",
+          "createdAt": "2026-11-30T18:33:33Z",
+          "updatedAt": "2026-11-30T18:33:33Z"
+        }
+      ]
     },
     {
       "number": 5,
